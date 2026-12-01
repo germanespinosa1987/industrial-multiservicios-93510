@@ -1,7 +1,7 @@
 import { useState, } from "react"
 import "./ItemCount.css"
 
-function ItemCount({ stock }) {
+function ItemCount({ stock, onAdd }) {
     const [cantidad, setCantidad] = useState(0)
 
     const handleSumar = () => {
@@ -14,9 +14,18 @@ function ItemCount({ stock }) {
 
     return (
         <div className="item-count">
-            <button onClick={handleRestar} disabled={cantidad === 0}>-</button>
-            <span>{cantidad}</span>
-            <button onClick={handleSumar} disabled={cantidad === stock}>+</button>
+            <div className="item-count-controls">
+                <button onClick={handleRestar} disabled={cantidad === 0}>-</button>
+                <span>{cantidad}</span>
+                <button onClick={handleSumar} disabled={cantidad === stock}>+</button>
+            </div>
+            <button
+                onClick={() => onAdd(cantidad)}
+                className="item-count-add"
+                disabled={cantidad === 0}
+            >
+                Agregar al carrito
+            </button>
         </div>
     )
 }
