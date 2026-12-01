@@ -1,10 +1,15 @@
+import { useContext } from "react"
+import { Link } from "react-router-dom"
+import { CartContext } from "./CartContext"
 import "./CartWidget.css"
 
 function CartWidget() {
+    const { totalItems } = useContext(CartContext)
+
     return (
-        <div className="cart-widget">
-            <span className="cart-icon">🛒<b>3</b></span>
-        </div>
+        <Link to="/cart" className="cart-widget">
+            <span className="cart-icon">🛒{totalItems > 0 && <b>{totalItems}</b>}</span>
+        </Link>
     )
 }
 

@@ -7,6 +7,8 @@
   background: rgba(161, 155, 155, 0.782);
   cursor: pointer;
   transition: background 0.2s;
+  text-decoration: none;
+  color: inherit;
 }
 
 .cart-widget:hover {
