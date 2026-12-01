@@ -5,10 +5,12 @@ import ItemDetailContainer from './components/ItemDetailContainer'
 import Footer from './components/Footer'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Error from './components/Error'
+import { CartProvider } from './components/CartContext'
 
 function App() {
 return (
   <BrowserRouter>
+    <CartProvider>
     <div className="app">
       <Navbar />
       <main>
@@ -21,6 +23,7 @@ return (
       </main>
       <Footer />
     </div>
+    </CartProvider>
   </BrowserRouter>
 )
 }
