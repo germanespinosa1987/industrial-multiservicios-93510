@@ -1,4 +1,4 @@
-import { useState, } from "react"
+import { useState } from "react"
 import "./ItemCount.css"
 
 function ItemCount({ stock, onAdd }) {
@@ -12,6 +12,11 @@ function ItemCount({ stock, onAdd }) {
         setCantidad(prev => (prev > 0 ? prev - 1 : 0))
     }
 
+    const handleAgregar = () => {
+        onAdd(cantidad)
+        setCantidad(0)
+    }
+
     return (
         <div className="item-count">
             <div className="item-count-controls">
@@ -20,7 +25,7 @@ function ItemCount({ stock, onAdd }) {
                 <button onClick={handleSumar} disabled={cantidad === stock}>+</button>
             </div>
             <button
-                onClick={() => onAdd(cantidad)}
+                onClick={handleAgregar}
                 className="item-count-add"
                 disabled={cantidad === 0}
             >
@@ -29,6 +34,5 @@ function ItemCount({ stock, onAdd }) {
         </div>
     )
 }
-
 
 export default ItemCount
