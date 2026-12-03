@@ -50,3 +50,15 @@
     font-weight: bold;
     color: #f59e0b;
 }
+
+.ver-carrito {
+    display: inline-block;
+    margin-top: 0.75rem;
+    color: #1f6feb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ver-carrito:hover {
+    text-decoration: underline;
+}
