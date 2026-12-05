@@ -1,10 +1,11 @@
-import { products } from "../mocks/AsyncMoks"
+import { doc, getDoc } from "firebase/firestore"
+import { db } from "./firebase"
 
-export function getProductById(productId) {
-    return new Promise((resolve, reject) => {
-        setTimeout(() => {
-            const product = products.find((p) => String(p.id) === String(productId))
-            product ? resolve(product) : reject(new Error("Producto no encontrado"))
-        }, 2000)
-    })
+export const getProductById = async (productId) => {
+    const docRef = doc(db, "products", String(productId))
+    const snapshot = await getDoc(docRef)
+
+    if (!snapshot.exists()) return null
+
+    return { ...snapshot.data(), id: snapshot.id }
 }
