@@ -32,9 +32,10 @@ function ItemDetail({ product }) {
                 )}
 
                 {isInCart(product.id) && (
-                    <Link to="/cart" className="ver-carrito">
-                        Este producto ya está en tu carrito. Ir al carrito
-                    </Link>
+                    <div className="in-cart-notice">
+                        <p className="in-cart-text">✔ Este producto ya está en tu carrito.</p>
+                        <Link to="/cart" className="in-cart-link">Ir al carrito</Link>
+                    </div>
                 )}
             </div>
         </div>
