@@ -1,9 +1,10 @@
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { useCart } from "./CartContext"
 import "./Cart.css"
 
 function Cart() {
     const { cart, removeItem, clear, totalPrice } = useCart()
+    const navigate = useNavigate()
 
     if (cart.length === 0) {
         return (
@@ -50,7 +51,7 @@ function Cart() {
 
             <div className="cart-actions">
                 <button className="btn-clear" onClick={clear}>Vaciar carrito</button>
-                <button className="btn-checkout">
+                <button className="btn-checkout" onClick={() => navigate("/checkout")}>
                     Finalizar compra
                 </button>
             </div>

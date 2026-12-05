@@ -10,6 +10,8 @@ import { AuthProvider } from './components/AuthContext'
 import Cart from './components/Cart'
 import Login from './components/Login'
 import Register from './components/Register'
+import ProtectedRoute from './components/ProtectedRoute'
+import Checkout from './components/Checkout'
 
 function App() {
   return (
@@ -26,6 +28,7 @@ function App() {
                 <Route path="/cart" element={<Cart />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
+                <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
                 <Route path="*" element={<Error />} />
               </Routes>
             </main>
