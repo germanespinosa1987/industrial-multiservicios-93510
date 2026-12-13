@@ -13,37 +13,46 @@ function ItemDetailContainer() {
     const [error, setError] = useState(null)
 
     useEffect(() => {
-        setLoading(true);
-        setError(null);
-        getProductById(id)
-            .then((p) => setProduct(p))
-            .catch((e) => setError(e.message))
-            .finally(() => setLoading(false));
-    }, [id])
+        const fetchProduct = async () => {
+            setLoading(true);
+            setError(null);
 
-if (loading) return <LoaderComponent text="Cargando producto..." />
+            try {
+                const p = await getProductById(id);
+                setProduct(p);
+            } catch (e) {
+                setError(e.message);
+            } finally {
+                setLoading(false);
+            }
+        };
 
-if (error) {
-    return (
-        <div className="not-found">
-            <h2>Ocurrió un error</h2>
-            <p>{error}</p>
-            <Link to="/" className="not-found-link">Volver al inicio</Link>
-        </div>
-    )
-}
+        fetchProduct();
+    }, [id]);
 
-if (!product) {
-    return (
-        <div className="not-found">
-            <h2>Producto no encontrado</h2>
-            <p>El producto que buscás no existe o fue eliminado.</p>
-            <Link to="/" className="not-found-link">Ver todos los productos</Link>
-        </div>
-    )
-}
+    if (loading) return <LoaderComponent text="Cargando producto..." />
 
-return <ItemDetail product={product} />
+    if (error) {
+        return (
+            <div className="not-found">
+                <h2>Ocurrió un error</h2>
+                <p>{error}</p>
+                <Link to="/" className="not-found-link">Volver al inicio</Link>
+            </div>
+        )
+    }
+
+    if (!product) {
+        return (
+            <div className="not-found">
+                <h2>Producto no encontrado</h2>
+                <p>El producto que buscás no existe o fue eliminado.</p>
+                <Link to="/" className="not-found-link">Ver todos los productos</Link>
+            </div>
+        )
+    }
+
+    return <ItemDetail product={product} />
 }
 
 export default ItemDetailContainer
